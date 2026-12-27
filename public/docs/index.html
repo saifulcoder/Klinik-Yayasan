@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panduan Pengguna — KlinikYayasan</title>
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar no-print">
+  <span>📖 Panduan Pengguna — KlinikYayasan</span>
+  <button onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+</div>
+
+<div class="page">
+<!-- ===== COVER ===== -->
+<div class="cover">
+  <div class="cover-icon"><img src="../logo.svg" alt="KlinikYayasan Logo" width="76" height="76" style="display:inline-block;" /></div>
+  <h1>Panduan Pengguna</h1>
+  <p class="sub">KlinikYayasan — Aplikasi Manajemen Klinik Yayasan</p>
+  <p class="meta">Buku Panduan untuk Admin Klinik, Dokter, Apoteker, dan Manager<br>Versi 1.0 — Pembaruan 31 Maret 2026</p>
+</div>
+
+<div class="content">
+
+<!-- ===== TOC ===== -->
+<div class="toc">
+  <h3>📋 Daftar Isi</h3>
+  <ol>
+    <li><a href="#mulai">Cara Masuk Aplikasi</a></li>
+    <li><a href="#tampilan">Mengenali Tampilan & Menu</a></li>
+    <li><a href="#admin">Panduan Admin Klinik</a></li>
+    <li><a href="#dokter">Panduan Dokter</a></li>
+    <li><a href="#apoteker">Panduan Apoteker</a></li>
+    <li><a href="#manager">Panduan Manager</a></li>
+    <li><a href="#profil">Pengaturan Profil & Keamanan</a></li>
+    <li><a href="#faq">Pertanyaan Umum (FAQ)</a></li>
+  </ol>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="mulai">1. 🚀 Cara Masuk Aplikasi</h2>
+<p><span class="role-tag tag-all">Semua Role</span></p>
+
+<h3>Langkah 1 — Login</h3>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">1</span><span class="s-title">Buka browser (Chrome/Edge), ketikkan alamat aplikasi</span></div>
+</div>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">2</span><span class="s-title">Masukkan Email dan Password Anda</span></div>
+</div>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">3</span><span class="s-title">Klik tombol "Masuk"</span></div>
+</div>
+
+<img src="img/ss_login.png" alt="Halaman Login" class="screenshot">
+<p class="screenshot-caption">Tampilan halaman login aplikasi KlinikYayasan</p>
+
+<h3>Langkah 2 — Pilih Klinik Aktif</h3>
+<p>Setelah login berhasil, sistem akan meminta Anda memilih <strong>klinik aktif</strong> sebelum membuka dashboard:</p>
+<div class="mockup">
+  <span class="hi">┌────────────────────────────────────┐</span>
+  <span class="hi">│</span>   🩺  <span class="h2">Pilih Lokasi Klinik</span>          <span class="hi">│</span>
+  <span class="hi">│</span>                                    <span class="hi">│</span>
+  <span class="hi">│</span>  <span class="h3">[ 🏥 Klinik Utama Pusat     → ]</span>   <span class="hi">│</span>
+  <span class="hi">│</span>  <span class="h3">[ 🏥 Klinik Cabang Putra    → ]</span>   <span class="hi">│</span>
+  <span class="hi">│</span>  <span class="h3">[ 🏥 Klinik Cabang Putri    → ]</span>   <span class="hi">│</span>
+  <span class="hi">│</span>                                    <span class="hi">│</span>
+  <span class="hi">└────────────────────────────────────┘</span>
+</div>
+
+<img src="img/ss_pilih_klinik.png" alt="Modal Pilih Klinik" class="screenshot">
+<p class="screenshot-caption">Modal pemilihan klinik aktif sebelum pengguna masuk ke dashboard</p>
+
+<p>Klik salah satu klinik yang sedang Anda gunakan. Nama klinik aktif akan muncul di <strong>topbar</strong> dan semua data yang tampil akan mengikuti klinik tersebut.</p>
+
+<div class="alert alert-warn">
+  <span class="alert-icon">⚠️</span>
+  <div><strong>Penting:</strong> Selama klinik aktif belum dipilih, menu utama akan dikunci. Jika akun Anda punya akses ke lebih dari satu klinik, klinik aktif juga bisa diganti lagi dari chip nama klinik di topbar.</div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="tampilan">2. 🖥️ Mengenali Tampilan & Menu</h2>
+<p><span class="role-tag tag-all">Semua Role</span></p>
+
+<div class="mockup">
+  <span class="h4">┌──────────────────────────────────────────────┐</span>
+  <span class="h4">│</span>  ☰ KlinikYayasan                🔔   👤 Nama  <span class="h4">│</span>  ← <span class="h2">TOPBAR</span>
+  <span class="h4">├──────────┬───────────────────────────────────┤</span>
+  <span class="h4">│</span>          <span class="h4">│</span>                                   <span class="h4">│</span>
+  <span class="h4">│</span>  <span class="hi">MENU</span>    <span class="h4">│</span>     <span class="h3">AREA KONTEN UTAMA</span>            <span class="h4">│</span>
+  <span class="h4">│</span>  <span class="hi">SAMPING</span>  <span class="h4">│</span>                                   <span class="h4">│</span>
+  <span class="h4">│</span>  — — —   <span class="h4">│</span>     (Tabel / Form / Grafik)      <span class="h4">│</span>
+  <span class="h4">│</span>  Menu 1  <span class="h4">│</span>                                   <span class="h4">│</span>
+  <span class="h4">│</span>  Menu 2  <span class="h4">│</span>                                   <span class="h4">│</span>
+  <span class="h4">│</span>  Menu 3  <span class="h4">│</span>                                   <span class="h4">│</span>
+  <span class="h4">└──────────┴───────────────────────────────────┘</span>
+</div>
+<table>
+  <tr><th>Bagian</th><th>Keterangan</th></tr>
+  <tr><td><strong>Menu Samping (Sidebar)</strong></td><td>Daftar menu navigasi — berbeda untuk setiap peran pengguna</td></tr>
+  <tr><td><strong>Area Konten</strong></td><td>Tempat menampilkan data, tabel, formulir, dan grafik</td></tr>
+  <tr><td><strong>Topbar</strong></td><td>Menampilkan klinik aktif, notifikasi, dan dropdown akun pengguna</td></tr>
+</table>
+
+<div class="alert alert-info">
+  <span class="alert-icon">ℹ️</span>
+  <div><strong>Tips:</strong> Jika akun Anda memiliki akses ke beberapa klinik, klik nama klinik aktif di topbar untuk membuka daftar <strong>"Ganti Klinik Aktif"</strong>.</div>
+</div>
+
+<h3 id="rbac">Ringkasan Menu per Role</h3>
+<p>Sidebar pada aplikasi akan berbeda sesuai peran pengguna. Ringkasannya sebagai berikut:</p>
+<table>
+  <tr><th>Role</th><th>Menu Utama yang Tampil di Sidebar</th></tr>
+  <tr><td><strong>Super Admin</strong></td><td>Dashboard, Klinik, Dokter, Pengguna, Obat, Kategori Obat, Antrean Hari Ini, Pasien Umum, Data Santri, Karyawan, Import Pasien, Resep Obat, Stok Obat, Laporan, MCU Karyawan, Audit Log, Pengaturan</td></tr>
+  <tr><td><strong>Manager</strong></td><td>Dashboard, Klinik, Dokter, Pengguna, Obat, Antrean Hari Ini, Pasien Umum, Data Santri, Karyawan, Stok Obat, Laporan Klinik, MCU Karyawan, Pengaturan</td></tr>
+  <tr><td><strong>Admin Klinik</strong></td><td>Dashboard, Antrean Hari Ini, MCU Karyawan, Pasien Umum, Karyawan, Data Santri, Import Pasien, Kategori Obat, Obat, Resep Obat, Stok Obat, Laporan, Pengaturan</td></tr>
+  <tr><td><strong>Dokter</strong></td><td>Dashboard, Antrean Pasien, MCU Karyawan, Pasien Umum, Karyawan, Data Santri, Laporan Klinis, Kategori Obat, Obat, Stok Obat</td></tr>
+  <tr><td><strong>Apoteker</strong></td><td>Dashboard, Kategori Obat, Obat, Resep Obat, Stok Obat, Stok Klinik Lain, Penerimaan Obat, Laporan Stok</td></tr>
+</table>
+
+<div class="alert alert-tip">
+  <span class="alert-icon">💡</span>
+  <div><strong>Catatan:</strong> Meskipun beberapa role membuka halaman yang sama, tombol aksi di dalam halaman bisa berbeda. Contohnya, Admin Klinik fokus pada pendaftaran antrean, sedangkan dokter melihat tombol <strong>"Mulai Pemeriksaan"</strong>.</div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="admin">3. 🟢 Panduan Admin Klinik</h2>
+<p><span class="role-tag tag-admin">Admin Klinik</span> — Bertanggung jawab <strong>mendaftarkan pasien</strong>, <strong>mengelola antrean</strong> harian, dan membantu administrasi data klinik.</p>
+
+<img src="img/ss_dashboard_admin.png" alt="Dashboard Admin" class="screenshot">
+<p class="screenshot-caption">Dashboard Admin — menampilkan ringkasan antrean, aksi cepat, dan ringkasan stok obat</p>
+
+<h3>Menu yang Tersedia untuk Admin</h3>
+<table>
+  <tr><th>Menu</th><th>Fungsi</th></tr>
+  <tr><td>📊 Dashboard</td><td>Ringkasan antrean & pasien hari ini</td></tr>
+  <tr><td>📅 <strong>Antrean Hari Ini</strong></td><td>Kelola antrean kunjungan pasien</td></tr>
+  <tr><td>❤️ MCU Karyawan</td><td>Catat hasil Medical Check Up karyawan</td></tr>
+  <tr><td>👥 <strong>Pasien Umum</strong></td><td>Daftar & kelola semua data pasien</td></tr>
+  <tr><td>👥 Karyawan</td><td>Lihat data karyawan yayasan</td></tr>
+  <tr><td>🎓 Data Santri</td><td>Kelola data santri</td></tr>
+  <tr><td>📥 Import Pasien</td><td>Upload data pasien, santri, atau karyawan dari file Excel</td></tr>
+  <tr><td>🗂️ Kategori Obat</td><td>Kelola kategori obat</td></tr>
+  <tr><td>💊 Obat</td><td>Kelola master data obat</td></tr>
+  <tr><td>📦 Stok Obat</td><td>Pantau stok batch obat di klinik aktif</td></tr>
+  <tr><td>📋 Resep Obat</td><td>Pantau resep dari dokter</td></tr>
+  <tr><td>📄 Laporan</td><td>Statistik klinik</td></tr>
+  <tr><td>⚙️ Pengaturan</td><td>Ubah profil & password</td></tr>
+</table>
+
+<div class="alert alert-tip">
+  <span class="alert-icon">💡</span>
+  <div><strong>Tips:</strong> Jika Anda perlu memasukkan banyak data sekaligus, gunakan menu <strong>Import Pasien</strong> untuk download template Excel lalu upload data massal.</div>
+</div>
+
+<!-- Admin Tugas 1 -->
+<h3>📌 Tugas 1: Mendaftarkan Pasien Baru</h3>
+<p>Lakukan ini jika ada pasien yang <strong>belum pernah</strong> berkunjung sebelumnya.</p>
+
+<img src="img/ss_pasien.png" alt="Halaman Daftar Pasien" class="screenshot">
+<p class="screenshot-caption">Halaman Pasien Umum — gunakan pencarian, filter tipe pasien, lalu klik tombol "Pasien Baru"</p>
+
+<div class="step-card">
+  <div class="s-head"><span class="step-num">1</span><span class="s-title">Klik menu "Pasien Umum" di sidebar kiri</span></div>
+</div>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">2</span><span class="s-title">Klik tombol "Pasien Baru" di pojok kanan atas</span></div>
+</div>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">3</span><span class="s-title">Isi formulir pendaftaran</span></div>
+  <div class="s-body">
+    <ul>
+      <li>Pilih <strong>Tipe Pasien</strong>: Umum / Santri / Karyawan</li>
+      <li>Isi: <strong>Nama</strong>, <strong>NIK</strong> (atau NIS untuk santri), <strong>Tanggal Lahir</strong>, <strong>Jenis Kelamin</strong></li>
+      <li>Isi: <strong>No. Telepon</strong>, <strong>Alamat</strong></li>
+      <li>Opsional: Golongan Darah, Riwayat Alergi</li>
+    </ul>
+  </div>
+</div>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">4</span><span class="s-title">Klik "Simpan"</span></div>
+  <div class="s-body">✅ Nomor Rekam Medis (RM) akan otomatis dibuat oleh sistem.</div>
+</div>
+
+<div class="alert alert-tip">
+  <span class="alert-icon">💡</span>
+  <div><strong>Tips:</strong> Jika pasien sudah pernah terdaftar, <strong>tidak perlu</strong> daftar ulang. Langsung cari namanya saat membuat kunjungan.</div>
+</div>
+
+<!-- Admin Tugas 2 -->
+<h3>📌 Tugas 2: Mendaftarkan Pasien ke Antrean</h3>
+<p>Lakukan <strong>setiap kali</strong> pasien datang untuk berobat.</p>
+
+<img src="img/ss_antrean.png" alt="Halaman Antrean" class="screenshot">
+<p class="screenshot-caption">Halaman Antrean Kunjungan — tersedia filter tanggal, status, ringkasan harian, dan tombol "Daftarkan Antrean"</p>
+
+<div class="step-card">
+  <div class="s-head"><span class="step-num">1</span><span class="s-title">Klik menu "Antrean Hari Ini"</span></div>
+</div>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">2</span><span class="s-title">Klik tombol "+ Daftarkan Antrean"</span></div>
+</div>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">3</span><span class="s-title">Isi formulir antrean yang muncul</span></div>
+  <div class="s-body">
+    <ul>
+      <li><strong>Tanggal Kunjungan</strong>: otomatis mengikuti tanggal yang sedang dipilih di halaman, tetapi masih bisa diubah</li>
+      <li><strong>Cari pasien</strong>: Ketik nama atau No. RM → klik nama pasien</li>
+      <li><strong>Tujuan Pemeriksaan</strong>: Pilih "Pemeriksaan Umum (Tanya Dokter)" atau "MCU"</li>
+      <li><strong>Dokter Tujuan</strong>: Pilih dokter, atau biarkan "Antrean Umum"</li>
+      <li><strong>Keluhan Utama</strong>: Tulis keluhan awal pasien (opsional)</li>
+      <li><strong>TTV awal</strong> (opsional): Tensi, suhu, nadi, berat/tinggi badan, dan saturasi oksigen bisa diisi oleh admin</li>
+    </ul>
+  </div>
+</div>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">4</span><span class="s-title">Klik "Daftarkan"</span></div>
+  <div class="s-body">✅ Pasien masuk antrean dengan nomor urut otomatis. Status: <span class="status st-wait">Menunggu</span></div>
+</div>
+
+<div class="alert alert-warn">
+  <span class="alert-icon">⚠️</span>
+  <div>Satu pasien <strong>tidak bisa</strong> didaftarkan dua kali di hari yang sama jika kunjungan sebelumnya belum selesai atau dibatalkan.</div>
+</div>
+
+<!-- Admin Tugas 3 -->
+<h3>📌 Tugas 3: Mengelola Status Antrean</h3>
+<p>Dari halaman <strong>Antrean Hari Ini</strong>, Admin Klinik fokus pada pengelolaan antrean sebelum pemeriksaan dimulai:</p>
+<table>
+  <tr><th>Tombol</th><th>Fungsi</th></tr>
+  <tr><td>⏳ Menunggu Dokter</td><td>Menandakan pasien sudah terdaftar dan tinggal menunggu dokter memulai pemeriksaan</td></tr>
+  <tr><td>❌ Batalkan</td><td>Ubah ke "Batal" (pasien batal berobat)</td></tr>
+  <tr><td>🗑️ Hapus</td><td>Hapus antrean (hanya jika salah input & status masih Menunggu)</td></tr>
+</table>
+
+<div class="alert alert-info">
+  <span class="alert-icon">ℹ️</span>
+  <div><strong>Catatan:</strong> Tombol <strong>"Mulai Pemeriksaan"</strong> muncul pada akun dokter. Admin Klinik bertugas menyiapkan antrean dan memastikan data pasien sudah benar sebelum pasien diperiksa.</div>
+</div>
+
+<h4>Penjelasan Warna Status</h4>
+<table>
+  <tr><th>Status</th><th>Arti</th></tr>
+  <tr><td><span class="status st-wait">Menunggu</span></td><td>Pasien masih menunggu giliran diperiksa</td></tr>
+  <tr><td><span class="status st-call">Dipanggil</span></td><td>Pasien sedang dipanggil masuk ruangan</td></tr>
+  <tr><td><span class="status st-prog">Diperiksa</span></td><td>Dokter sedang memeriksa pasien</td></tr>
+  <tr><td><span class="status st-done">Selesai</span></td><td>Pemeriksaan sudah selesai</td></tr>
+  <tr><td><span class="status st-cancel">Batal</span></td><td>Kunjungan dibatalkan</td></tr>
+</table>
+
+<!-- Admin Tugas 4 -->
+<h3>📌 Tugas 4: Mencatat Hasil MCU Karyawan</h3>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">1</span><span class="s-title">Klik menu "MCU Karyawan" → klik "+ Tambah Hasil MCU"</span></div>
+</div>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">2</span><span class="s-title">Isi formulir lengkap</span></div>
+  <div class="s-body">
+    <ul>
+      <li>Pilih <strong>karyawan</strong> dan <strong>semester MCU</strong></li>
+      <li>Isi: Tinggi/Berat Badan, Tekanan Darah, Gula Darah, Asam Urat, Kolesterol</li>
+      <li>Pilih status: <strong>Fit</strong> / Fit dengan Catatan / Unfit / Temporary Unfit</li>
+    </ul>
+  </div>
+</div>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">3</span><span class="s-title">Klik "Simpan Hasil" — untuk unduh laporan, gunakan tombol "Export Excel"</span></div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="dokter">4. 🔵 Panduan Dokter</h2>
+<p><span class="role-tag tag-doctor">Dokter</span> — Bertanggung jawab <strong>memeriksa pasien</strong>, <strong>menulis rekam medis</strong>, dan <strong>membuat resep obat</strong>.</p>
+
+<h3>Menu yang Tersedia untuk Dokter</h3>
+<table>
+  <tr><th>Menu</th><th>Fungsi</th></tr>
+  <tr><td>📊 Dashboard</td><td>Jumlah pasien menunggu, diperiksa, dan selesai hari ini</td></tr>
+  <tr><td>📅 <strong>Antrean Pasien</strong></td><td>Daftar pasien yang menunggu pemeriksaan Anda</td></tr>
+  <tr><td>❤️ MCU Karyawan</td><td>Catat hasil Medical Check Up</td></tr>
+  <tr><td>👥 Pasien, Karyawan, Santri</td><td>Lihat data pasien</td></tr>
+  <tr><td>🗂️ Kategori Obat</td><td>Kelola kategori obat</td></tr>
+  <tr><td>💊 Obat</td><td>Lihat atau kelola master data obat</td></tr>
+  <tr><td>📦 Stok Obat</td><td>Cek ketersediaan obat di klinik aktif</td></tr>
+  <tr><td>📄 Laporan Klinis</td><td>Statistik klinik</td></tr>
+</table>
+
+<div class="alert alert-tip">
+  <span class="alert-icon">💡</span>
+  <div><strong>Tips:</strong> Jika pasien datang langsung tanpa didaftarkan sebelumnya, dokter juga bisa membuka halaman <strong>Antrean Pasien</strong> lalu memakai tombol <strong>"Daftarkan Antrean"</strong>.</div>
+</div>
+
+<!-- Dokter Tugas 1 -->
+<h3>📌 Tugas 1: Memanggil Pasien dari Antrean</h3>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">1</span><span class="s-title">Klik menu "Antrean Pasien" di sidebar</span></div>
+</div>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">2</span><span class="s-title">Temukan pasien berstatus <span class="status st-wait">Menunggu</span> (gunakan filter tanggal/status bila perlu)</span></div>
+</div>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">3</span><span class="s-title">Klik tombol "Mulai Pemeriksaan"</span></div>
+  <div class="s-body">Status berubah ke <span class="status st-prog">Diperiksa</span> dan halaman Rekam Medis otomatis terbuka.</div>
+</div>
+
+<!-- Dokter Tugas 2 -->
+<h3>📌 Tugas 2: Mengisi Rekam Medis</h3>
+<p>Halaman rekam medis terbagi dua: <strong>Kiri</strong> = profil & riwayat pasien, <strong>Kanan</strong> = formulir pengisian.</p>
+
+<h4>Bagian A — Tanda-tanda Vital ❤️</h4>
+<table>
+  <tr><th>Yang Diisi</th><th>Satuan</th><th>Contoh</th></tr>
+  <tr><td>Tekanan Darah (Sistolik/Diastolik)</td><td>mmHg</td><td>120 / 80</td></tr>
+  <tr><td>Denyut Nadi</td><td>bpm</td><td>80</td></tr>
+  <tr><td>Suhu Tubuh</td><td>°C</td><td>36.5</td></tr>
+  <tr><td>Berat Badan</td><td>kg</td><td>60</td></tr>
+  <tr><td>Tinggi Badan</td><td>cm</td><td>165</td></tr>
+  <tr><td>Saturasi Oksigen</td><td>%</td><td>98</td></tr>
+</table>
+
+<h4>Bagian B — Pemeriksaan SOAP 🩺</h4>
+<table>
+  <tr><th style="width:60px">Kode</th><th style="width:120px">Nama</th><th>Yang Harus Diisi</th><th>Contoh</th></tr>
+  <tr><td style="background:#eff6ff;font-weight:700;color:#1e40af">S</td><td>Subjective</td><td>Keluhan yang <strong>dirasakan</strong> pasien</td><td><em>Demam 3 hari, batuk berdahak</em></td></tr>
+  <tr><td style="background:#f0fdf4;font-weight:700;color:#166534">O</td><td>Objective</td><td>Hasil <strong>pemeriksaan fisik</strong> Anda</td><td><em>Faring hiperemis (+), suhu 38°C</em></td></tr>
+  <tr><td style="background:#fffbeb;font-weight:700;color:#92400e">A</td><td>Assessment</td><td><strong>Diagnosis</strong> + Kode ICD-10</td><td><em>ISPA — J06.9</em></td></tr>
+  <tr><td style="background:#faf5ff;font-weight:700;color:#6b21a8">P</td><td>Plan</td><td><strong>Rencana</strong> pengobatan/terapi</td><td><em>Paracetamol 3x500mg, istirahat</em></td></tr>
+</table>
+
+<h4>Bagian C — Resep Obat 💊</h4>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">1</span><span class="s-title">Ketik nama obat di kolom pencarian</span></div>
+</div>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">2</span><span class="s-title">Pilih obat lalu tentukan frekuensi minum, waktu minum, dan jumlah obat</span></div>
+</div>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">3</span><span class="s-title">Pilih stok / batch yang tersedia untuk setiap obat yang akan diberikan</span></div>
+</div>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">4</span><span class="s-title">Klik "Simpan & Berikan Obat"</span></div>
+</div>
+
+<h4>Langkah Terakhir</h4>
+<div class="step-card" style="border-color:#22c55e;background:#f0fdf4">
+  <div class="s-head"><span class="step-num" style="background:#22c55e">✓</span><span class="s-title">Klik "Simpan & Selesaikan Kunjungan"</span></div>
+  <div class="s-body">
+    <ul>
+      <li>✅ Rekam medis tersimpan</li>
+      <li>✅ Status kunjungan berubah ke <span class="status st-done">Selesai</span></li>
+      <li>✅ Jika obat diberikan langsung, stok obat otomatis berkurang sesuai resep</li>
+    </ul>
+  </div>
+</div>
+
+<div class="alert alert-danger">
+  <span class="alert-icon">🔒</span>
+  <div><strong>Perhatian:</strong> Setelah kunjungan diselesaikan, data rekam medis <strong>tidak bisa diedit lagi</strong>. Pastikan semua data sudah benar sebelum menyimpan.</div>
+</div>
+
+<div class="alert alert-tip">
+  <span class="alert-icon">💡</span>
+  <div><strong>Lihat Riwayat Pasien:</strong> Di panel kiri halaman rekam medis, klik salah satu riwayat kunjungan sebelumnya untuk melihat detail SOAP dan obat yang pernah diberikan.</div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="apoteker">5. 🟠 Panduan Apoteker</h2>
+<p><span class="role-tag tag-pharmacist">Apoteker</span> — Bertanggung jawab <strong>memproses resep</strong>, <strong>mengelola stok batch</strong>, dan <strong>memantau mutasi obat</strong>.</p>
+
+<h3>Menu yang Tersedia untuk Apoteker</h3>
+<table>
+  <tr><th>Menu</th><th>Fungsi</th></tr>
+  <tr><td>📊 Dashboard</td><td>Ringkasan stok kritis, akan kedaluwarsa, dan stok habis</td></tr>
+  <tr><td>🗂️ Kategori Obat</td><td>Kelola pengelompokan obat</td></tr>
+  <tr><td>💊 Obat</td><td>Kelola master data obat</td></tr>
+  <tr><td>📋 Resep Obat</td><td>Daftar resep dokter yang perlu diproses</td></tr>
+  <tr><td>📦 Stok Obat</td><td>Kelola batch, tanggal ED, dan penyesuaian stok</td></tr>
+  <tr><td>🏥 Stok Klinik Lain</td><td>Lihat total stok obat di klinik lain</td></tr>
+  <tr><td>💉 Penerimaan Obat</td><td>Riwayat barang masuk / penambahan stok</td></tr>
+  <tr><td>📄 Laporan Stok</td><td>Ringkasan kesehatan inventaris obat</td></tr>
+</table>
+
+<h3>📌 Tugas 1: Memproses Resep Dokter</h3>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">1</span><span class="s-title">Klik menu "Resep Obat"</span></div>
+</div>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">2</span><span class="s-title">Cari resep dengan status "Belum Diproses" lalu klik "Proses / Selesaikan"</span></div>
+</div>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">3</span><span class="s-title">Pilih batch stok untuk setiap item obat dan sesuaikan jumlah keluar bila diperlukan</span></div>
+</div>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">4</span><span class="s-title">Klik tombol "Selesaikan Resep"</span></div>
+</div>
+
+<div class="alert alert-tip">
+  <span class="alert-icon">💡</span>
+  <div><strong>Tips:</strong> Prioritaskan batch dengan tanggal kedaluwarsa paling dekat selama stoknya masih mencukupi (prinsip FEFO).</div>
+</div>
+
+<h3>📌 Tugas 2: Menambah Stok Batch Baru</h3>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">1</span><span class="s-title">Klik menu "Stok Obat" lalu tekan tombol "Tambah Stok Batch"</span></div>
+</div>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">2</span><span class="s-title">Cari obat yang akan ditambah, isi nomor batch, tanggal ED, jumlah masuk, dan limit stok minimum</span></div>
+</div>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">3</span><span class="s-title">Klik "Simpan Stok"</span></div>
+</div>
+
+<h3>📌 Tugas 3: Penyesuaian & Audit Stok</h3>
+<table>
+  <tr><th>Fitur</th><th>Fungsi</th></tr>
+  <tr><td>🔄 Penyesuaian Stok</td><td>Menambah atau mengurangi stok setelah stock opname</td></tr>
+  <tr><td>🗑️ Pemusnahan ED</td><td>Mengurangi stok untuk obat yang sudah kadaluarsa / rusak</td></tr>
+  <tr><td>📚 Riwayat Mutasi</td><td>Melihat arus masuk, resep keluar, penyesuaian, dan pemusnahan stok</td></tr>
+  <tr><td>🏥 Stok Klinik Lain</td><td>Membandingkan total stok obat antar klinik</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="manager">6. 🟣 Panduan Manager / Yayasan</h2>
+<p><span class="role-tag tag-manager">Manager</span> — Bertanggung jawab <strong>memantau</strong> operasional klinik, <strong>membaca laporan</strong>, dan <strong>mengelola data master</strong> yang tersedia di sidebar.</p>
+
+<div class="alert alert-info">
+  <span class="alert-icon">ℹ️</span>
+  <div>Tampilan Manager difokuskan untuk <strong>monitoring operasional</strong> pada antrean, stok, dan MCU. Gunakan menu master data seperti <strong>Klinik</strong>, <strong>Dokter</strong>, dan <strong>Pengguna</strong> bila Anda perlu meninjau atau merapikan data dasar sistem.</div>
+</div>
+
+<h3>Menu yang Tersedia untuk Manager</h3>
+<table>
+  <tr><th>Menu</th><th>Fungsi</th></tr>
+  <tr><td>📊 Dashboard</td><td>Ringkasan kunjungan dan stok klinik aktif</td></tr>
+  <tr><td>🏥 Klinik</td><td>Kelola data cabang klinik</td></tr>
+  <tr><td>🩺 Dokter</td><td>Kelola data dokter dan penempatan klinik</td></tr>
+  <tr><td>👤 Pengguna</td><td>Kelola akun pengguna dan role</td></tr>
+  <tr><td>💊 Obat</td><td>Lihat master obat yang terdaftar</td></tr>
+  <tr><td>📅 Antrean Hari Ini</td><td>Pantau antrean klinik</td></tr>
+  <tr><td>👥 Pasien, Karyawan, Santri</td><td>Lihat dan telusuri data layanan kesehatan</td></tr>
+  <tr><td>📦 <strong>Stok Obat</strong></td><td>Pantau batch, stok menipis, dan obat mendekati ED</td></tr>
+  <tr><td>📄 <strong>Laporan Klinik</strong></td><td>Analisis kunjungan, diagnosa, dan penggunaan obat</td></tr>
+  <tr><td>❤️ <strong>MCU Karyawan</strong></td><td>Pantau hasil MCU dan unduh laporan Excel</td></tr>
+  <tr><td>⚙️ Pengaturan</td><td>Profil, keamanan akun, dan informasi klinik</td></tr>
+</table>
+
+<h3>📌 Tugas 1: Melihat Laporan Klinik</h3>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">1</span><span class="s-title">Klik menu "Laporan Klinik" di sidebar</span></div>
+  <div class="s-body">
+    Halaman laporan menampilkan 4 tab utama:
+    <ul>
+      <li><strong>Ringkasan</strong> — Ikhtisar performa klinik 30 hari terakhir</li>
+      <li><strong>Kunjungan</strong> — Tren kunjungan harian dan demografi pasien</li>
+      <li><strong>Obat</strong> — Obat yang paling sering digunakan</li>
+      <li><strong>Rekam Medis</strong> — Diagnosa / kode ICD-10 yang paling sering muncul</li>
+    </ul>
+  </div>
+</div>
+
+<h3>📌 Tugas 2: Memantau MCU Karyawan</h3>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">1</span><span class="s-title">Klik "MCU Karyawan" → lihat daftar hasil MCU per semester</span></div>
+</div>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">2</span><span class="s-title">Klik nama karyawan untuk membuka riwayat MCU lintas semester / lintas klinik</span></div>
+</div>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">3</span><span class="s-title">Untuk unduh laporan, klik "Export Excel" lalu pilih filter semester atau tanggal periksa</span></div>
+</div>
+
+<h3>📌 Tugas 3: Berpindah Klinik</h3>
+<p>Untuk melihat data klinik lain tanpa logout:</p>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">1</span><span class="s-title">Klik chip nama klinik aktif di topbar</span></div>
+</div>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">2</span><span class="s-title">Pilih klinik lain pada dropdown "Ganti Klinik Aktif"</span></div>
+  <div class="s-body">Dashboard, pasien, antrean, stok, dan laporan akan otomatis mengikuti klinik yang baru dipilih.</div>
+</div>
+
+<h3>📌 Memantau Stok Obat</h3>
+<p>Klik <strong>"Stok Obat"</strong> di sidebar. Perhatikan badge peringatan yang muncul pada setiap batch:</p>
+<table>
+  <tr><th>Tanda</th><th>Artinya</th><th>Yang Perlu Dilakukan</th></tr>
+  <tr><td><span class="status st-wait">🟡 Stok Menipis</span></td><td>Jumlah stok sudah menyentuh batas minimum</td><td>Koordinasi dengan apoteker untuk restock</td></tr>
+  <tr><td><span class="status st-call">🔵 Akan Expired</span></td><td>Tanggal ED kurang dari 30 hari</td><td>Prioritaskan batch ini untuk penggunaan lebih dulu</td></tr>
+  <tr><td><span class="status st-cancel">🔴 Kadaluarsa</span></td><td>Sudah melewati tanggal kedaluwarsa</td><td>Tarik dari layanan dan lakukan pemusnahan sesuai prosedur</td></tr>
+  <tr><td style="background:#f1f5f9;font-weight:700">⚪ Habis</td><td>Jumlah stok sudah nol</td><td>Segera isi ulang atau pindahkan stok dari klinik lain jika tersedia</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="profil">7. ⚙️ Pengaturan Profil & Keamanan</h2>
+<p><span class="role-tag tag-all">Admin, Manager, Super Admin</span></p>
+
+<div class="step-card">
+  <div class="s-head"><span class="step-num">1</span><span class="s-title">Klik menu "Pengaturan" di bagian bawah sidebar</span></div>
+</div>
+<div class="step-card">
+  <div class="s-head"><span class="step-num">2</span><span class="s-title">Pilih tab yang ingin diubah: "Profil Saya", "Keamanan & Sandi", atau "Informasi Klinik"</span></div>
+</div>
+<table>
+  <tr><th>Bagian</th><th>Cara Menggunakan</th></tr>
+  <tr><td><strong>Profil Saya</strong></td><td>Edit nama dan email pengguna → klik "Simpan Perubahan"</td></tr>
+  <tr><td><strong>Keamanan & Sandi</strong></td><td>Isi kata sandi saat ini, sandi baru, dan konfirmasi → klik "Perbarui Sandi"</td></tr>
+  <tr><td><strong>Informasi Klinik</strong></td><td>Khusus Manager / Super Admin: ubah nama klinik, alamat, telepon, dan email klinik → klik "Simpan Informasi Klinik"</td></tr>
+</table>
+
+<div class="alert alert-info">
+  <span class="alert-icon">ℹ️</span>
+  <div><strong>Catatan:</strong> Penggantian <strong>klinik aktif</strong> tidak dilakukan dari halaman Pengaturan. Untuk pindah klinik, gunakan chip nama klinik di topbar.</div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="faq">8. ❓ Pertanyaan yang Sering Diajukan</h2>
+
+<h3>Umum (Semua Pengguna)</h3>
+<h4>Q: Saya lupa password, bagaimana?</h4>
+<p>Hubungi <strong>Super Admin</strong> atau <strong>Tim IT</strong> untuk mereset password Anda.</p>
+<h4>Q: Kenapa menu tertentu tidak muncul di sidebar saya?</h4>
+<p>Menu berbeda untuk setiap peran. Anda hanya melihat menu yang sesuai dengan hak akses Anda.</p>
+<h4>Q: Kenapa saya tiba-tiba harus login ulang?</h4>
+<p>Sesi otomatis habis setelah sekitar <strong>120 menit (2 jam)</strong> tidak aktif. Ini demi keamanan data pasien.</p>
+<h4>Q: Bagaimana cara pindah klinik?</h4>
+<p>Klik <strong>nama klinik aktif</strong> di topbar → pilih klinik baru pada daftar <strong>"Ganti Klinik Aktif"</strong>.</p>
+
+<h3>Untuk Admin</h3>
+<h4>Q: Pasien tidak ketemu saat dicari?</h4>
+<p>Coba cari dengan <strong>No. RM</strong> atau <strong>NIK</strong>. Pastikan pencarian minimal 2 karakter.</p>
+<h4>Q: Salah mendaftarkan antrean, bagaimana menghapus?</h4>
+<p>Jika status masih <span class="status st-wait">Menunggu</span>, klik ikon 🗑️ Hapus. Jika sudah diproses, gunakan ❌ Batalkan.</p>
+<h4>Q: Kenapa tombol "Mulai Pemeriksaan" tidak muncul di akun admin?</h4>
+<p>Karena Admin Klinik bertugas mengelola antrean. Pemeriksaan dibuka dari akun dokter melalui halaman <strong>Antrean Pasien</strong>.</p>
+
+<h3>Untuk Dokter</h3>
+<h4>Q: Obat tidak muncul saat buat resep?</h4>
+<p>Kemungkinan: stok obat habis, obat sudah kadaluarsa (otomatis diblokir), atau belum ditambahkan. Hubungi apoteker.</p>
+<h4>Q: Bisa edit rekam medis setelah kunjungan selesai?</h4>
+<p><strong>Tidak bisa.</strong> Setelah "Simpan & Selesaikan", data terkunci untuk menjaga integritas rekam medis.</p>
+
+<h3>Untuk Manager</h3>
+<h4>Q: Data yang saya lihat dari klinik mana?</h4>
+<p>Selalu dari <strong>klinik yang sedang aktif</strong> (yang Anda pilih saat login atau dari topbar). Ganti klinik melalui chip nama klinik aktif di topbar.</p>
+<h4>Q: Bisa mengubah data pasien atau obat?</h4>
+<p>Menu yang tampil pada akun Manager difokuskan untuk monitoring operasional dan pengelolaan data master tertentu. Jika Anda tidak melihat tombol aksi yang dibutuhkan, gunakan role yang sesuai atau hubungi Super Admin.</p>
+
+<hr>
+
+<div class="alert alert-info">
+  <span class="alert-icon">📞</span>
+  <div><strong>Butuh bantuan?</strong> Jika mengalami kendala yang tidak tercakup dalam panduan ini, silakan hubungi <strong>Super Admin</strong> atau <strong>Tim IT Yayasan</strong>.</div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <p><strong>Panduan Pengguna — Aplikasi KlinikYayasan v1.0</strong></p>
+  <p>Pembaruan 2026 • Open Source Clinic Management System</p>
+</div>
+
+</div><!-- /content -->
+</div><!-- /page -->
+</body>
+</html>
