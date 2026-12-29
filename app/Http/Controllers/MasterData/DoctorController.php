@@ -43,6 +43,9 @@ class DoctorController extends Controller
             'user_id' => 'required|exists:users,id|unique:doctors,user_id',
             'clinic_id' => 'required|exists:clinics,id',
             'sip_number' => 'nullable|string|max:255',
+            'nik' => 'nullable|digits:16',
+            'ihs_number' => 'nullable|string|max:64',
+            'pcare_doctor_code' => 'nullable|string|max:32',
             'specialization' => 'nullable|string|max:255',
             'schedule_days' => 'nullable|string|max:255',
         ]);
@@ -59,6 +62,9 @@ class DoctorController extends Controller
         $validated = $request->validate([
             'clinic_id' => 'required|exists:clinics,id',
             'sip_number' => 'nullable|string|max:255',
+            'nik' => 'nullable|digits:16',
+            'ihs_number' => 'nullable|string|max:64',
+            'pcare_doctor_code' => 'nullable|string|max:32',
             'specialization' => 'nullable|string|max:255',
             'schedule_days' => 'nullable|string|max:255',
         ]);

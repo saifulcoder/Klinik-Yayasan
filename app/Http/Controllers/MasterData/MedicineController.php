@@ -47,6 +47,8 @@ class MedicineController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'generic_name' => 'nullable|string|max:255',
+            'kfa_code' => 'nullable|string|max:64',
+            'kfa_display' => 'nullable|string|max:255',
             'category_id' => 'nullable|exists:medicine_categories,id',
             'form' => ['required', Rule::in(['tablet', 'kapsul', 'sirup', 'salep', 'injeksi', 'tetes', 'lainnya'])],
             'strength' => 'nullable|string|max:255',
@@ -66,6 +68,8 @@ class MedicineController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'generic_name' => 'nullable|string|max:255',
+            'kfa_code' => 'nullable|string|max:64',
+            'kfa_display' => 'nullable|string|max:255',
             'category_id' => 'nullable|exists:medicine_categories,id',
             'form' => ['required', Rule::in(['tablet', 'kapsul', 'sirup', 'salep', 'injeksi', 'tetes', 'lainnya'])],
             'strength' => 'nullable|string|max:255',

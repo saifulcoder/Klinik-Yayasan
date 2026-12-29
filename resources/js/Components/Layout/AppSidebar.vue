@@ -6,7 +6,7 @@ import {
     LayoutDashboard, Users, Stethoscope, Pill, Calendar,
     ClipboardList, Package, Eye, FileDown, Building2,
     UserCog, Syringe, FolderOpen, Settings, ChevronLeft,
-    Heart, Shield, GraduationCap, FileUp
+    Heart, Shield, ShieldCheck, GraduationCap, FileUp, Globe
 } from 'lucide-vue-next'
 
 const props = defineProps({
@@ -46,6 +46,8 @@ const menuItems = computed(() => {
             { type: 'divider', label: 'Monitoring' },
             { label: 'Laporan', icon: FileDown, route: 'reports.index' },
             { label: 'MCU Karyawan', icon: Heart, route: 'mcu.index' },
+            { label: 'SATUSEHAT', icon: Globe, route: 'satusehat.index' },
+            { label: 'BPJS PCare', icon: ShieldCheck, route: 'pcare.index' },
             { label: 'Audit Log', icon: Shield, route: 'audit-logs.index' },
             { label: 'Pengaturan', icon: Settings, route: 'settings.index' },
         ],
@@ -66,6 +68,8 @@ const menuItems = computed(() => {
             { type: 'divider', label: 'Analisis' },
             { label: 'Laporan Klinik', icon: FileDown, route: 'reports.index' },
             { label: 'MCU Karyawan', icon: Heart, route: 'mcu.index' },
+            { label: 'SATUSEHAT', icon: Globe, route: 'satusehat.index' },
+            { label: 'BPJS PCare', icon: ShieldCheck, route: 'pcare.index' },
             { label: 'Pengaturan', icon: Settings, route: 'settings.index' },
         ],
         admin: [
@@ -85,6 +89,8 @@ const menuItems = computed(() => {
             { label: 'Stok Obat', icon: Package, route: 'inventory.stocks.index' },
             { type: 'divider', label: 'Monitoring' },
             { label: 'Laporan', icon: FileDown, route: 'reports.index' },
+            { label: 'SATUSEHAT', icon: Globe, route: 'satusehat.index' },
+            { label: 'BPJS PCare', icon: ShieldCheck, route: 'pcare.index' },
             { label: 'Pengaturan', icon: Settings, route: 'settings.index' },
         ],
         doctor: [
@@ -98,6 +104,8 @@ const menuItems = computed(() => {
             { label: 'Data Santri', icon: GraduationCap, route: 'santri.index' },
             { type: 'divider', label: 'Monitoring' },
             { label: 'Laporan Klinis', icon: FileDown, route: 'reports.index' },
+            { label: 'SATUSEHAT', icon: Globe, route: 'satusehat.index' },
+            { label: 'BPJS PCare', icon: ShieldCheck, route: 'pcare.index' },
             { type: 'divider', label: 'Farmasi' },
             { label: 'Kategori Obat', icon: FolderOpen, route: 'inventory.medicine-categories.index' },
             { label: 'Obat', icon: Pill, route: 'inventory.medicines.index' },

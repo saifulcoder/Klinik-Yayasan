@@ -101,6 +101,29 @@ Route::middleware(['auth', 'clinic.access'])->group(function () {
         // Rekam Medis (Medical Records) - Primarily for Doctor
         Route::get('visits/{visit}/medical-records', [\App\Http\Controllers\MedicalRecordController::class, 'edit'])->name('medical-records.edit');
         Route::post('visits/{visit}/medical-records', [\App\Http\Controllers\MedicalRecordController::class, 'store'])->name('medical-records.store');
+        Route::get('api/rme/icd10', [\App\Http\Controllers\MedicalRecordController::class, 'searchIcd10'])->name('api.rme.icd10');
+        Route::get('api/rme/icd9', [\App\Http\Controllers\MedicalRecordController::class, 'searchIcd9'])->name('api.rme.icd9');
+
+        // Integrasi SATUSEHAT (FHIR R4)
+        Route::prefix('integrations/satusehat')->name('satusehat.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\SatusehatController::class, 'index'])->name('index');
+            Route::put('/config', [\App\Http\Controllers\SatusehatController::class, 'updateConfig'])->name('config.update');
+            Route::post('/test-connection', [\App\Http\Controllers\SatusehatController::class, 'testConnection'])->name('test');
+            Route::post('/patients/{patient}/lookup-ihs', [\App\Http\Controllers\SatusehatController::class, 'lookupPatientIhs'])->name('patients.lookup');
+            Route::post('/doctors/{doctor}/lookup-ihs', [\App\Http\Controllers\SatusehatController::class, 'lookupDoctorIhs'])->name('doctors.lookup');
+            Route::post('/visits/{visit}/sync', [\App\Http\Controllers\SatusehatController::class, 'syncVisit'])->name('visits.sync');
+        });
+
+        // Integrasi BPJS Kesehatan PCare (FKTP)
+        Route::prefix('integrations/pcare')->name('pcare.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\PcareController::class, 'index'])->name('index');
+            Route::put('/config', [\App\Http\Controllers\PcareController::class, 'updateConfig'])->name('config.update');
+            Route::post('/test-connection', [\App\Http\Controllers\PcareController::class, 'testConnection'])->name('test');
+            Route::post('/peserta/lookup', [\App\Http\Controllers\PcareController::class, 'lookupPeserta'])->name('peserta.lookup');
+            Route::post('/patients/{patient}/check-bpjs', [\App\Http\Controllers\PcareController::class, 'checkPatientBpjs'])->name('patients.check');
+            Route::put('/doctors/{doctor}/code', [\App\Http\Controllers\PcareController::class, 'updateDoctorCode'])->name('doctors.code');
+            Route::post('/visits/{visit}/sync', [\App\Http\Controllers\PcareController::class, 'syncVisit'])->name('visits.sync');
+        });
 
         // Dokter: Resep Obat API
         Route::post('visits/{visit}/prescriptions', [\App\Http\Controllers\Doctor\PrescriptionDraftController::class, 'store'])->name('prescriptions.draft');

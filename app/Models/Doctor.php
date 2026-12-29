@@ -12,6 +12,9 @@ class Doctor extends Model
         'user_id',
         'clinic_id',
         'sip_number',
+        'nik',
+        'ihs_number',
+        'pcare_doctor_code',
         'specialization',
         'schedule_days',
     ];

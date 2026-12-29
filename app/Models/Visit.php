@@ -16,6 +16,11 @@ class Visit extends Model
         'visit_date',
         'queue_number',
         'status',
+        'satusehat_encounter_id',
+        'satusehat_synced_at',
+        'pcare_no_urut',
+        'pcare_no_kunjungan',
+        'pcare_synced_at',
         'visit_type',
         'chief_complaint',
         'created_by',
@@ -23,6 +28,8 @@ class Visit extends Model
 
     protected $casts = [
         'visit_date' => 'date',
+        'satusehat_synced_at' => 'datetime',
+        'pcare_synced_at' => 'datetime',
     ];
 
     public function clinic(): BelongsTo

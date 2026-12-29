@@ -148,6 +148,46 @@ class DemoSeeder extends Seeder
             $adminUser = User::where('clinic_id', $clinic->id)->where('role', 'admin')->first() ?? User::first();
             $pharmacistUser = User::where('clinic_id', $clinic->id)->where('role', 'pharmacist')->first() ?? $adminUser;
 
+            // Default SATUSEHAT Mock configuration for immediate open-source testing
+            \App\Models\SatusehatConfig::updateOrCreate(
+                ['clinic_id' => $clinic->id],
+                [
+                    'is_enabled' => true,
+                    'mode' => 'mock',
+                    'organization_id' => 'ORG-MOCK-00' . $clinic->id,
+                    'location_id' => 'LOC-MOCK-00' . $clinic->id,
+                    'location_name' => 'Poli Umum ' . $clinic->name,
+                    'auto_sync_on_rme' => false,
+                ]
+            );
+
+            // Default BPJS PCare Mock configuration for immediate open-source testing
+            \App\Models\PcareConfig::updateOrCreate(
+                ['clinic_id' => $clinic->id],
+                [
+                    'is_enabled' => true,
+                    'mode' => 'mock',
+                    'app_code' => '095',
+                    'default_poli_code' => '001',
+                    'default_poli_name' => 'POLI UMUM',
+                    'auto_sync_on_rme' => false,
+                ]
+            );
+
+            // Seed realistic NIK & PCare doctor code for integration testing
+            foreach ($doctors as $dIdx => $doctor) {
+                $updates = [];
+                if (! $doctor->nik) {
+                    $updates['nik'] = sprintf('327101%02d%02d85%04d', $clinic->id, $dIdx + 1, 1000 + $doctor->id);
+                }
+                if (! $doctor->pcare_doctor_code) {
+                    $updates['pcare_doctor_code'] = sprintf('DR%03d', $doctor->id);
+                }
+                if ($updates) {
+                    $doctor->update($updates);
+                }
+            }
+
             // 1. Historical visits over the last 28 days (19 per clinic)
             for ($i = 0; $i < 19; $i++) {
                 $daysAgo = 28 - (int) round(($i * 27) / 18);
@@ -183,6 +223,10 @@ class DemoSeeder extends Seeder
                 // Set 2 recent historical medical records per clinic to follow up TODAY
                 $isFollowUpToday = in_array($i, [16, 17], true);
 
+                $weight = 48 + (($patient->id * 7) % 32);
+                $height = 152 + (($patient->id * 5) % 24);
+                $bmiData = MedicalRecord::calculateBmi($weight, $height);
+
                 $record = MedicalRecord::updateOrCreate(
                     ['visit_id' => $visit->id],
                     [
@@ -198,13 +242,28 @@ class DemoSeeder extends Seeder
                             : null,
                         'icd10_code' => $case['icd10_code'],
                         'icd10_description' => $case['icd10_description'],
+                        'icd9_procedures' => [
+                            ['code' => '89.7', 'description' => 'Pemeriksaan fisik umum', 'notes' => null],
+                            ...($case['icd10_code'] === 'J06.9'
+                                ? [['code' => '93.94', 'description' => 'Terapi nebulisasi (Uap pernapasan)', 'notes' => 'Bila sesak']]
+                                : []),
+                        ],
                         'blood_pressure_systolic' => $case['icd10_code'] === 'I10' ? 142 : 110 + (($i * 5) % 20),
                         'blood_pressure_diastolic' => $case['icd10_code'] === 'I10' ? 90 : 70 + (($i * 3) % 15),
                         'heart_rate' => 72 + (($i * 4) % 18),
+                        'respiratory_rate' => 16 + ($i % 5),
+                        'consciousness' => 'compos_mentis',
+                        'gcs_eye' => 4,
+                        'gcs_verbal' => 5,
+                        'gcs_motor' => 6,
+                        'gcs_total' => 15,
                         'temperature' => in_array($case['icd10_code'], ['R50.9', 'J00'], true) ? 38.2 : 36.6,
-                        'weight' => 48 + (($patient->id * 7) % 32),
-                        'height' => 152 + (($patient->id * 5) % 24),
+                        'weight' => $weight,
+                        'height' => $height,
+                        'bmi' => $bmiData['bmi'],
+                        'bmi_category' => $bmiData['bmi_category'],
                         'oxygen_saturation' => 97 + ($i % 3),
+                        'discharge_status' => $isFollowUpToday ? 'rawat_jalan' : 'pulang_sehat',
                     ]
                 );
 
@@ -303,6 +362,10 @@ class DemoSeeder extends Seeder
                 );
 
                 if (in_array($slot['status'], ['done', 'in_progress'], true)) {
+                    $weight = 55 + (($patient->id * 3) % 20);
+                    $height = 158 + (($patient->id * 2) % 18);
+                    $bmiData = MedicalRecord::calculateBmi($weight, $height);
+
                     $record = MedicalRecord::updateOrCreate(
                         ['visit_id' => $visit->id],
                         [
@@ -314,13 +377,25 @@ class DemoSeeder extends Seeder
                             'plan' => $case['plan'],
                             'icd10_code' => $case['icd10_code'],
                             'icd10_description' => $case['icd10_description'],
+                            'icd9_procedures' => [
+                                ['code' => '89.7', 'description' => 'Pemeriksaan fisik umum', 'notes' => null],
+                            ],
                             'blood_pressure_systolic' => 115 + ($tIdx * 4),
                             'blood_pressure_diastolic' => 75 + ($tIdx * 2),
                             'heart_rate' => 76 + ($tIdx * 3),
+                            'respiratory_rate' => 18,
+                            'consciousness' => 'compos_mentis',
+                            'gcs_eye' => 4,
+                            'gcs_verbal' => 5,
+                            'gcs_motor' => 6,
+                            'gcs_total' => 15,
                             'temperature' => 36.8 + ($tIdx === 0 ? 1.1 : 0),
-                            'weight' => 55 + (($patient->id * 3) % 20),
-                            'height' => 158 + (($patient->id * 2) % 18),
+                            'weight' => $weight,
+                            'height' => $height,
+                            'bmi' => $bmiData['bmi'],
+                            'bmi_category' => $bmiData['bmi_category'],
                             'oxygen_saturation' => 98,
+                            'discharge_status' => $slot['status'] === 'done' ? 'pulang_sehat' : null,
                         ]
                     );
 

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Clinic extends Model
 {
@@ -47,5 +48,15 @@ class Clinic extends Model
     public function stockMutations(): HasMany
     {
         return $this->hasMany(StockMutation::class);
+    }
+
+    public function satusehatConfig(): HasOne
+    {
+        return $this->hasOne(SatusehatConfig::class);
+    }
+
+    public function pcareConfig(): HasOne
+    {
+        return $this->hasOne(PcareConfig::class);
     }
 }

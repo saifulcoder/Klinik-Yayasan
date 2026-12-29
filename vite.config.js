@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import vue from '@vitejs/plugin-vue';
 
 export default defineConfig({
-    ...(process.env.VITE_BASE_URL ? { base: process.env.VITE_BASE_URL } : {}),
+    base: process.env.VITE_BASE_URL || '/build/',
     plugins: [
         laravel({
             input: 'resources/js/app.js',

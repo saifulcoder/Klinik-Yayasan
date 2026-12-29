@@ -8,7 +8,7 @@
 
 ### Aplikasi Manajemen Klinik Yayasan
 
-Sistem informasi klinik **open source** berbasis web yang dirancang untuk mengelola banyak cabang klinik yayasan secara terintegrasi — mulai dari **pendaftaran periksa mandiri online**, antrean harian, rekam medis (SOAP & ICD-10), farmasi & stok per batch, **dashboard analitik multi-role**, hingga rekapan **MCU Karyawan**.
+Sistem informasi klinik **open source** berbasis web yang dirancang untuk mengelola banyak cabang klinik yayasan secara terintegrasi — mulai dari **pendaftaran periksa mandiri online**, antrean harian, **RME lengkap** (SOAP, TTV/RR/GCS/IMT, ICD-10 & ICD-9-CM), farmasi & stok per batch, **dashboard analitik multi-role**, rekapan **MCU Karyawan**, hingga integrasi **SATUSEHAT** dan **BPJS Kesehatan PCare**.
 
 ![Laravel 13](https://img.shields.io/badge/Laravel-13.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)
 ![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=flat-square&logo=php&logoColor=white)
@@ -17,6 +17,18 @@ Sistem informasi klinik **open source** berbasis web yang dirancang untuk mengel
 ![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-135D4D?style=flat-square)
+
+<br />
+
+<p align="center">
+  <a href="#31-integrasi-satusehat-fhir-r4--bpjs-kesehatan-pcare-fktp">
+    <img src="docs/logos/satusehat.svg" alt="SATUSEHAT Kemenkes RI — FHIR R4 Ready" height="52" />
+  </a>
+  &nbsp;&nbsp;
+  <a href="#31-integrasi-satusehat-fhir-r4--bpjs-kesehatan-pcare-fktp">
+    <img src="docs/logos/bpjs-pcare.svg" alt="BPJS Kesehatan PCare — FKTP API v4 Ready" height="52" />
+  </a>
+</p>
 
 [![Dukung via Saweria](https://img.shields.io/badge/Saweria-Dukung_Proyek-FAAD14?style=flat-square&logo=ko-fi&logoColor=16201D)](https://saweria.co/saifulcoder)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-saifulcoder-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=000000)](https://www.buymeacoffee.com/saifulcoder)
@@ -62,10 +74,14 @@ Lihat panduan visual lengkap di [Panduan Pengguna (`docs/panduan.md`)](docs/pand
 - **Widget Operasional Live**: Antrean Hari Ini terbaru, Top 5 Diagnosis ICD-10 (30 hari terakhir), Resep Menunggu Diproses, Top 5 Obat Diresepkan (Apoteker), serta Ringkasan & Tabel Stok Kritis.
 - **Notifikasi Kontekstual**: chip jumlah resep draft menunggu pada header serta pengingat kontrol ulang pasien hari ini untuk dokter.
 
-### 3. Pelayanan Medis & Rekam Medis
+### 3. Pelayanan Medis & Rekam Medis Elektronik (RME)
 - **Antrean Harian** dengan alur status lengkap (`waiting`, `called`, `in_progress`, `done`, `cancelled`).
-- **Rekam Medis Terstruktur (SOAP)** mencakup keluhan, pemeriksaan objektif, tanda vital (TTV: tensi, nadi, suhu, berat, tinggi, SpO2), diagnosis dengan kode **ICD-10**, rencana terapi, dan catatan kontrol ulang.
+- **Rekam Medis Elektronik (RME) Terstruktur (SOAP)** mencakup keluhan, alergi kunjungan, pemeriksaan objektif/fisik, tanda vital lengkap (**TD, Nadi, RR, Suhu, SpO2, BB, TB**), **IMT otomatis** (klasifikasi Kemenkes RI), **Kesadaran & GCS (`E+V+M`)**, diagnosis utama & sekunder dengan **autocomplete ICD-10**, tindakan medis dengan **autocomplete ICD-9-CM**, status pulang, serta pengingat kontrol ulang.
 - **Pengingat Kontrol Pasien Hari Ini** langsung tampil pada dashboard dokter.
+
+### 3.1 Integrasi SATUSEHAT (FHIR R4) & BPJS Kesehatan PCare (FKTP)
+- **SATUSEHAT (`/integrations/satusehat`)**: kredensial per cabang terenkripsi, mode **Mock/Sandbox Simulator** maupun **Staging/Production Kemenkes**, lookup **IHS Number** pasien & dokter via NIK 16 digit, pengiriman bundle FHIR R4 (`Encounter`, `Condition` ICD-10, `Observation` TTV LOINC, `Procedure` ICD-9-CM), log request/response JSON, serta opsi auto-sync saat simpan RME.
+- **BPJS PCare (`/integrations/pcare`)**: kredensial per cabang terenkripsi, signature **HMAC-SHA256** + dekripsi **AES-256-CBC & LZ-String**, mode **Mock/Sandbox Simulator** maupun **Dev/Production BPJS**, cek kepesertaan BPJS (`No. Kartu` 13 digit / `NIK` 16 digit), mapping kode dokter (`kdDokter`), bridging `POST /pendaftaran` & `POST /kunjungan` lengkap, log JSON, serta opsi auto-bridging saat simpan RME.
 
 ### 4. Manajemen Pasien & Import Excel
 - Data terpisah dan terstruktur untuk **Pasien Umum**, **Data Santri** (NIS, kelas, sekolah, kamar asrama, HP orang tua), dan **Data Karyawan** (ID karyawan, jabatan, departemen, tanggal bergabung).
@@ -231,6 +247,9 @@ Suite pengujian mencakup (`18 passed`, `302 assertions`):
 - Keamanan respons `/cek-antrean` tanpa kebocoran PII
 - Rekapan global & filter halaman `/mcu` (status, departemen, daftar belum MCU) (`McuIndexTest`)
 - Payload statistik & widget dashboard untuk seluruh 5 role termasuk skenario `active_clinic_id = null` (`DashboardStatsTest`)
+- RME lengkap: autocomplete ICD-10/ICD-9-CM, perhitungan otomatis IMT & GCS, validasi, dan audit log (`RmeMedicalRecordTest`)
+- Integrasi SATUSEHAT (enkripsi kredensial, mode Mock & Staging FHIR R4, auto-sync RME) (`SatusehatIntegrationTest`)
+- Integrasi BPJS PCare (round-trip LZ-String + AES-256-CBC, mode Mock & Dev terenkripsi, lookup peserta, bridging pendaftaran & kunjungan) (`PcareIntegrationTest`)
 - Proteksi autentikasi rute `/dashboard`
 
 ---

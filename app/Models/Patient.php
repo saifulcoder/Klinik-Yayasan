@@ -13,6 +13,11 @@ class Patient extends Model
         'name',
         'nik',
         'bpjs_number',
+        'ihs_number',
+        'bpjs_status',
+        'bpjs_provider_code',
+        'bpjs_provider_name',
+        'bpjs_checked_at',
         'date_of_birth',
         'gender',
         'blood_type',
@@ -30,6 +35,7 @@ class Patient extends Model
 
     protected $casts = [
         'date_of_birth' => 'date',
+        'bpjs_checked_at' => 'datetime',
     ];
 
     public function santriDetail(): HasOne

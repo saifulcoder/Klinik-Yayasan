@@ -13,6 +13,8 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             MedicineCategorySeeder::class,
             MedicineSeeder::class,
+            Icd10Seeder::class,
+            Icd9Seeder::class,
             McuSemesterSeeder::class,
             DemoSeeder::class,
         ]);

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 68" width="264" height="68" role="img" aria-label="SATUSEHAT Kemenkes RI FHIR R4 Ready">
+  <defs>
+    <linearGradient id="ss-teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#19BFB6" />
+      <stop offset="100%" stop-color="#0B7F7A" />
+    </linearGradient>
+    <linearGradient id="ss-mint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6DD6A7" />
+      <stop offset="100%" stop-color="#16A39B" />
+    </linearGradient>
+  </defs>
+
+  <!-- Card background (readable on both light & dark GitHub themes) -->
+  <rect x="1" y="1" width="262" height="66" rx="12" fill="#FFFFFF" stroke="#CFE3E0" stroke-width="1.5" />
+
+  <!-- SATUSEHAT inspired interlocking health cross-ribbon emblem -->
+  <g transform="translate(14 12)">
+    <rect x="0" y="0" width="44" height="44" rx="10" fill="#ECF8F7" />
+    <path d="M18 9 C18 7.3 19.3 6 21 6 L23 6 C24.7 6 26 7.3 26 9 L26 19 C26 20.1 25.1 21 24 21 L20 21 C18.9 21 18 20.1 18 19 Z" fill="url(#ss-teal)" />
+    <path d="M18 25 C18 23.9 18.9 23 20 23 L24 23 C25.1 23 26 23.9 26 25 L26 35 C26 36.7 24.7 38 23 38 L21 38 C19.3 38 18 36.7 18 35 Z" fill="url(#ss-mint)" />
+    <path d="M9 18 L19 18 C20.1 18 21 18.9 21 20 L21 24 C21 25.1 20.1 26 19 26 L9 26 C7.3 26 6 24.7 6 23 L6 21 C6 19.3 7.3 18 9 18 Z" fill="url(#ss-mint)" />
+    <path d="M25 18 L35 18 C36.7 18 38 19.3 38 21 L38 23 C38 24.7 36.7 26 35 26 L25 26 C23.9 26 23 25.1 23 24 L23 20 C23 18.9 23.9 18 25 18 Z" fill="url(#ss-teal)" />
+    <!-- Center interlocking dot -->
+    <circle cx="22" cy="22" r="4.2" fill="#FFFFFF" />
+    <circle cx="22" cy="22" r="2.3" fill="#0B7F7A" />
+  </g>
+
+  <!-- Typography -->
+  <text x="70" y="32" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="19" font-weight="800" letter-spacing="0.4" fill="#0F2D2B">
+    SATU<tspan fill="#0E9E96">SEHAT</tspan>
+  </text>
+  <text x="70" y="49" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" font-weight="600" fill="#4A6C69">
+    Kemenkes RI · FHIR R4 Ready
+  </text>
+</svg>
